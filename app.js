@@ -116,7 +116,7 @@ function render() {
     data.filter((r) => r.month === month).reduce((n, r) => n + r.sales, 0),
   ]);
   $("stage").innerHTML =
-    `<div class="tools"><select id="market" aria-label="${t("Market", "Región")}"><option value="">${t("All markets", "Todas las regiones")}</option>${["East", "West", "South"].map((m) => `<option value="${m}">${region(m)}</option>`).join("")}</select><select id="quarter" aria-label="${t("Quarter", "Trimestre")}"><option value="0">2026</option>${[1, 2, 3, 4].map((q) => `<option value="${q}">${t("Q", "T")}${q}</option>`).join("")}</select>${btn("csv", t("Export", "Exportar"))}</div>
+    `<div class="tools"><label class="control" for="market"><span>${t("Market","Región")}</span><select id="market" aria-label="${t("Market", "Región")}"><option value="">${t("All markets", "Todas las regiones")}</option>${["East", "West", "South"].map((m) => `<option value="${m}">${region(m)}</option>`).join("")}</select></label><label class="control" for="quarter"><span>${t("Quarter","Trimestre")}</span><select id="quarter" aria-label="${t("Quarter", "Trimestre")}"><option value="0">2026</option>${[1, 2, 3, 4].map((q) => `<option value="${q}">${t("Q", "T")}${q}</option>`).join("")}</select></label>${btn("csv", t("Export", "Exportar"))}</div>
  <div class="grid">${[
    [t("Revenue", "Ventas"), money(sum("sales"))],
    [t("Orders", "Pedidos"), sum("orders")],

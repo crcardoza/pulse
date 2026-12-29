@@ -28,6 +28,7 @@ const { chromium } = require("playwright-core");
     );
     assert.equal(response.status(), 200);
     assert.equal(await page.title(), "Pulse");
+    await page.getByText("Market",{exact:true}).first().waitFor();
     const initial = await page.locator("#total").innerText();
     await page.selectOption("#market", "East");
     assert.notEqual(await page.locator("#total").innerText(), initial);
